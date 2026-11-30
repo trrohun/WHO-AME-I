@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WHO AME I</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#111;font-family:Georgia,"Noto Serif Bengali",serif}
+.hero{min-height:490px;position:relative;overflow:hidden;background:#344967;color:white}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 0%,transparent 18%,#293c59 18%,#293c59 36%,transparent 36%,transparent 58%,#405879 58%,#405879 77%,transparent 77%);opacity:.9}
+.topbar{position:relative;z-index:2;display:flex;align-items:center;padding:18px 25px}
+.menu-btn,.search-btn{color:white;font-size:35px;background:transparent;border:0;cursor:pointer}
+.header-photo{width:65px;height:65px;object-fit:cover;margin-left:20px;border-radius:4px}
+.hero-title{position:relative;z-index:1;margin:115px 7% 0;font-size:clamp(30px,8vw,55px);letter-spacing:4px}
+.menu{display:none;position:relative;z-index:10;background:#182338}
+.menu.open{display:block}
+.menu a{display:block;padding:18px 25px;color:white;text-decoration:none;border-bottom:1px solid #39465a}
+.search-box{display:none;padding:15px;background:#263952}
+.search-box.open{display:block}
+.search-box input{width:100%;padding:13px;border:0;border-radius:5px}
+.divider-area{height:115px;padding:0 5%;display:flex;align-items:center}
+.divider{height:3px;width:100%;background:#ddd}
+.about{background:#c5dfeb;padding:65px 7%}
+.about h2{font-size:24px;margin-bottom:30px}
+.about p{font-size:22px;line-height:1.9;margin-bottom:25px}
+.content-section{padding:40px 20px;background:#fff;max-width:900px;margin:auto}
+.content-title{text-align:center;font-size:27px;margin-bottom:30px;letter-spacing:3px}
+.content-card{background:#f5f7fa;border:1px solid #e5e5e5;border-radius:12px;padding:20px;margin-bottom:22px;box-shadow:0 4px 15px #0000000d}
+.content-card img{width:100%;max-height:320px;object-fit:cover;border-radius:8px;margin-bottom:15px}
+.content-card h3{font-size:22px;margin-bottom:12px}
+.content-date{color:#777;font-size:13px;margin-bottom:15px}
+.content-description{font-size:17px;line-height:1.7;margin-bottom:15px;white-space:pre-wrap}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tag{background:#dce8f5;color:#243a56;padding:6px 12px;font-size:12px;border-radius:20px}
+.link-button{display:block;width:100%;text-align:center;background:#253953;color:white;text-decoration:none;padding:15px;border-radius:8px;margin-top:10px;font-weight:bold;letter-spacing:1px}
+.link-button:hover{background:#486586}
+.footer{min-height:240px;display:flex;justify-content:center;align-items:center;background:white;padding:40px 20px}
+.footer h2{font-size:32px;letter-spacing:4px}
+.admin-toggle{display:block;margin:0 auto 20px;padding:10px 18px;background:#263952;color:#fff;border:0;border-radius:8px;cursor:pointer}
+.admin-panel{display:none;max-width:900px;margin:20px auto;padding:20px;background:#eef3f7;border:1px solid #d5e0e8;border-radius:12px}
+.admin-panel.open{display:block}
+.admin-panel input,.admin-panel textarea{display:block;width:100%;padding:12px;margin:10px 0;border:1px solid #cbd5df;border-radius:7px;font:inherit}
+.admin-panel textarea{min-height:100px}
+.admin-panel button,.admin-panel label.btn{padding:11px 16px;border:0;border-radius:7px;background:#253953;color:#fff;cursor:pointer;margin:6px 5px 6px 0}
+.admin-panel button.secondary{background:#666}
+.admin-panel button.delete{background:#a72d2d}
+.admin-panel small{color:#555;display:block;line-height:1.5}
+.status{margin:10px 0;color:#243a56;white-space:pre-wrap}
+.card-admin-actions{margin-top:12px}
+.hidden{display:none!important}
+@media(max-width:600px){.hero{min-height:490px}.hero-title{font-size:38px}.about p{font-size:20px}.footer h2{font-size:26px}}
+</style>
+</head>
+<body>
+<section class="hero" id="home">
+  <div class="topbar">
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+    <!-- ADMIN: place your logo/photo in the repository, then uncomment and edit this line -->
+    <!-- <img class="header-photo" src="images/logo.jpg" alt="WHO AME I logo"> -->
+    <button class="search-btn" onclick="toggleSearch()" style="margin-left:auto">⌕</button>
+  </div>
+  <h1 class="hero-title">WHO AME I ?</h1>
+</section>
+<nav class="menu" id="menu">
+  <a href="#home" onclick="closeMenu()">⌂ Home</a>
+  <a href="#about" onclick="closeMenu()">✧ About</a>
+  <a href="#content" onclick="closeMenu()">◈ Content</a>
+  <a href="#contact" onclick="closeMenu()">✉ Contact</a>
+</nav>
+<div class="search-box" id="searchBox"><input id="searchInput" type="search" placeholder="Search title, text or tags..." oninput="searchContent()"></div>
+<div class="divider-area"><div class="divider"></div></div>
+<section class="about" id="about">
+  <h2>🕶️ WHO AME I - ANONYMOUS</h2>
+  <p>বিনোদন, তথ্য ও বিভিন্ন কনটেন্টসহ নানা কিছু এক জায়গায়।</p>
+  <p>নিজের মতো করে explore করুন, কোনো বিচার নয়, কোনো বাধা নয়।</p>
+  <p>⚠️ বয়স-সীমাবদ্ধ কনটেন্ট শুধুমাত্র আইনসম্মত প্রাপ্তবয়স্কদের জন্য।</p>
+</section>
+<section class="content-section" id="content"><h2 class="content-title">EXPLORE CONTENT</h2><div id="contentContainer"><p>Loading posts...</p></div></section>
+
+<button class="admin-toggle" id="adminToggle">🔐 Admin Panel</button>
+<section class="admin-panel" id="adminPanel">
+  <h2>Admin Dashboard</h2>
+  <div id="loginArea">
+    <input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email">
+    <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password">
+    <button id="loginBtn">Login</button>
+    <small>Admin accounts are created in Firebase Authentication. Do not share this login.</small>
+  </div>
+  <div id="editorArea" class="hidden">
+    <p id="signedInLabel"></p>
+    <form id="postForm">
+      <input id="postTitle" required maxlength="160" placeholder="Post title">
+      <textarea id="postDescription" required maxlength="5000" placeholder="Description / text"></textarea>
+      <input id="postLink" type="url" placeholder="Content URL (https://...)">
+      <input id="postButtonText" maxlength="60" placeholder="Button text (e.g. ACCESS CONTENT)">
+      <input id="postTags" placeholder="Tags, comma separated">
+      <input id="postDate" type="date" required>
+      <label>Post image (optional): <input id="postImage" type="file" accept="image/*"></label>
+      <button type="submit" id="publishBtn">Publish Post</button>
+      <button type="button" class="secondary" id="cancelEditBtn" style="display:none">Cancel Edit</button>
+    </form>
+    <div class="status" id="adminStatus"></div>
+    <button class="secondary" id="logoutBtn">Logout</button>
+  </div>
+</section>
+<section class="footer" id="contact"><h2>ⓘ WHO AME I</h2></section>
+
+<script type="module">
+/* SETUP: replace Firebase config values below with your project's web config. */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey: "PASTE_API_KEY_HERE",
+  authDomain: "PASTE_AUTH_DOMAIN_HERE",
+  projectId: "PASTE_PROJECT_ID_HERE",
+  storageBucket: "PASTE_STORAGE_BUCKET_HERE",
+  messagingSenderId: "PASTE_MESSAGING_SENDER_ID_HERE",
+  appId: "PASTE_APP_ID_HERE"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+const postsRef = collection(db, "posts");
+let currentUser = null, editId = null, editImagePath = null, posts = [];
+
+const $ = id => document.getElementById(id);
+const container = $("contentContainer");
+const panel = $("adminPanel");
+
+$("adminToggle").onclick = () => panel.classList.toggle("open");
+$("loginBtn").onclick = async () => {
+  $("adminStatus").textContent = "Signing in...";
+  try { await signInWithEmailAndPassword(auth, $("adminEmail").value.trim(), $("adminPassword").value); }
+  catch(e){ $("adminStatus").textContent = "Login failed: " + e.message; }
+};
+$("logoutBtn").onclick = async () => { await signOut(auth); };
+onAuthStateChanged(auth, user => {
+  currentUser = user;
+  $("loginArea").classList.toggle("hidden", !!user);
+  $("editorArea").classList.toggle("hidden", !user);
+  $("signedInLabel").textContent = user ? "Signed in: " + user.email : "";
+  $("adminStatus").textContent = "";
+  if(!user) resetForm();
+});
+$("postDate").value = new Date().toISOString().slice(0,10);
+
+$("postForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if(!currentUser) return;
+  $("publishBtn").disabled = true;
+  $("adminStatus").textContent = "Saving post...";
+  try {
+    let imageURL = editId ? (posts.find(p=>p.id===editId)?.imageURL || "") : "";
+    let imagePath = editId ? (posts.find(p=>p.id===editId)?.imagePath || "") : "";
+    const file = $("postImage").files[0];
+    if(file){
+      if(file.size > 8*1024*1024) throw new Error("Image must be under 8 MB.");
+      if(!file.type.startsWith("image/")) throw new Error("Please choose an image file.");
+      const safeName = file.name.replace(/[^\w.-]/g,"_");
+      imagePath = `post-images/${currentUser.uid}/${Date.now()}-${safeName}`;
+      const storageRef = ref(storage, imagePath);
+      await uploadBytes(storageRef, file, {contentType:file.type});
+      imageURL = await getDownloadURL(storageRef);
+      if(editId && editImagePath && editImagePath !== imagePath) {
+        try { await deleteObject(ref(storage, editImagePath)); } catch(_){}
+      }
+    }
+    const data = {
+      title: $("postTitle").value.trim(),
+      description: $("postDescription").value.trim(),
+      link: $("postLink").value.trim(),
+      buttonText: $("postButtonText").value.trim() || "ACCESS CONTENT",
+      tags: $("postTags").value.split(",").map(t=>t.trim()).filter(Boolean).slice(0,20),
+      date: $("postDate").value,
+      imageURL, imagePath,
+      updatedAt: new Date().toISOString()
+    };
+    if(data.link && !/^https?:\/\//i.test(data.link)) throw new Error("Link must start with http:// or https://");
+    if(editId) await updateDoc(doc(db,"posts",editId),data);
+    else await addDoc(postsRef,{...data,createdAt:new Date().toISOString()});
+    $("adminStatus").textContent = "Published / saved successfully.";
+    resetForm(); await loadPosts();
+  } catch(err){ $("adminStatus").textContent = "Error: " + err.message; }
+  finally { $("publishBtn").disabled = false; }
+});
+
+$("cancelEditBtn").onclick = resetForm;
+function resetForm(){
+  editId=null; editImagePath=null; $("postForm").reset();
+  $("postDate").value=new Date().toISOString().slice(0,10);
+  $("publishBtn").textContent="Publish Post";
+  $("cancelEditBtn").style.display="none";
+}
+
+async function loadPosts(){
+  try{
+    const snap=await getDocs(query(postsRef,orderBy("date","desc")));
+    posts=snap.docs.map(d=>({id:d.id,...d.data()}));
+    render(posts);
+  }catch(e){container.innerHTML="<p>Posts unavailable. Check Firebase setup and rules.</p>";}
+}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(list){
+  container.innerHTML="";
+  if(!list.length){container.innerHTML="<p>No posts published yet.</p>";return;}
+  list.forEach(p=>{
+    const card=document.createElement("article");card.className="content-card";
+    const img=p.imageURL?`<img src="${esc(p.imageURL)}" alt="">`:"";
+    const tags=(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("");
+    const link=p.link?`<a class="link-button" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">↗ ${esc(p.buttonText||"ACCESS CONTENT")}</a>`:"";
+    const adminActions=currentUser?`<div class="card-admin-actions"><button class="editBtn">Edit</button><button class="delete deleteBtn">Delete</button></div>`:"";
+    card.innerHTML=`${img}<h3>${esc(p.title)}</h3><div class="content-date">📅 ${esc(p.date||"")}</div><div class="content-description">${esc(p.description||"")}</div><div class="tags">${tags}</div>${link}${adminActions}`;
+    if(currentUser){
+      card.querySelector(".editBtn").onclick=()=>startEdit(p);
+      card.querySelector(".deleteBtn").onclick=()=>deletePost(p);
+    }
+    container.appendChild(card);
+  });
+}
+function startEdit(p){
+  editId=p.id;editImagePath=p.imagePath||null;
+  $("postTitle").value=p.title||"";$("postDescription").value=p.description||"";
+  $("postLink").value=p.link||"";$("postButtonText").value=p.buttonText||"";
+  $("postTags").value=(p.tags||[]).join(", ");$("postDate").value=p.date||"";
+  $("publishBtn").textContent="Save Changes";$("cancelEditBtn").style.display="inline-block";
+  panel.classList.add("open");window.scrollTo({top:panel.offsetTop,behavior:"smooth"});
+}
+async function deletePost(p){
+  if(!confirm("Delete this post?"))return;
+  try{
+    await deleteDoc(doc(db,"posts",p.id));
+    if(p.imagePath) try{await deleteObject(ref(storage,p.imagePath));}catch(_){}
+    await loadPosts();
+  }catch(e){alert("Delete failed: "+e.message);}
+}
+window.searchContent=()=>{
+  const v=$("searchInput").value.toLowerCase();
+  render(posts.filter(p=>(p.title||"").toLowerCase().includes(v)||(p.description||"").toLowerCase().includes(v)||(p.tags||[]).join(" ").toLowerCase().includes(v)));
+};
+window.toggleMenu=()=> $("menu").classList.toggle("open");
+window.closeMenu=()=> $("menu").classList.remove("open");
+window.toggleSearch=()=> $("searchBox").classList.toggle("open");
+loadPosts();
+</script>
+</body>
+</html>
