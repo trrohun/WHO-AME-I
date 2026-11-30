@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
-      return request.auth != null && request.auth.uid == "REPLACE_WITH_ADMIN_UID";
+      return request.auth != null && request.auth.uid == "5PQXY7Psxraz8fiDfy2bdAg0T1p2";
     }
     match /posts/{postId} {
       allow read: if true;
